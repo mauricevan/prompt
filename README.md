@@ -99,6 +99,63 @@ Essentiële security patterns voor web applicaties:
 
 ---
 
+### 🧪 [Testing Best Practices](./TESTING_BEST_PRACTICES.md)
+Complete testing strategy voor modern web development:
+- Testing pyramid (unit, integration, E2E)
+- Unit testing (components, hooks, services)
+- Integration testing (component interactions, API mocking)
+- E2E testing (Playwright, user flows)
+- Mocking strategies (functions, modules, APIs, localStorage)
+- Test organization (co-located vs separate)
+- Coverage thresholds & quality metrics
+
+**Gebruik dit voor:**
+- Setting up testing infrastructure
+- Writing effective tests
+- Test coverage goals
+- TDD/BDD workflows
+- CI/CD test pipelines
+
+---
+
+### ⚠️ [Error Handling Patterns](./ERROR_HANDLING_PATTERNS.md)
+Comprehensive error handling strategies:
+- Error Boundaries (React component crashes)
+- Async error handling (try-catch, retry logic)
+- API error handling (custom error classes, status codes)
+- Form validation errors
+- Error logging & monitoring (Sentry integration)
+- User-facing error messages
+- Graceful degradation
+
+**Gebruik dit voor:**
+- Production-ready error handling
+- User experience during failures
+- Error monitoring setup
+- Debugging & troubleshooting
+- Resilient applications
+
+---
+
+### 🔀 [Git Workflow & Conventions](./GIT_WORKFLOW.md)
+Professional git workflow en best practices:
+- Branch strategy (Git Flow, feature/bugfix/hotfix)
+- Commit conventions (Conventional Commits)
+- Pull request workflow & templates
+- Code review guidelines
+- Git hooks (Husky, commitlint, lint-staged)
+- Versioning (Semantic Versioning)
+- Changelog management
+
+**Gebruik dit voor:**
+- Team collaboration workflows
+- Consistent commit history
+- Automated quality checks
+- Release management
+- Code review process
+
+---
+
 ## 🚀 Quick Start
 
 ### Voor een Nieuw Project
@@ -155,6 +212,36 @@ Essentiële security patterns voor web applicaties:
    # Implementeer authentication met bcrypt
    # Setup input validation
    # Configure security headers
+   ```
+
+6. **Setup Testing**
+   ```bash
+   # Lees:
+   - TESTING_BEST_PRACTICES.md
+
+   # Setup Vitest + React Testing Library
+   # Write first unit tests
+   # Configure coverage thresholds
+   ```
+
+7. **Setup Error Handling**
+   ```bash
+   # Lees:
+   - ERROR_HANDLING_PATTERNS.md
+
+   # Add Error Boundaries
+   # Setup error logging (Sentry)
+   # Implement retry logic
+   ```
+
+8. **Setup Git Workflow**
+   ```bash
+   # Lees:
+   - GIT_WORKFLOW.md
+
+   # Configure git hooks (Husky)
+   # Setup commitlint
+   # Create PR templates
    ```
 
 ---
@@ -245,6 +332,24 @@ Voor pull requests gebruik deze checklist:
 - [ ] No plain text passwords
 - [ ] CSRF protection (indien applicable)
 
+### Testing
+- [ ] Unit tests voor nieuwe features
+- [ ] Integration tests waar nodig
+- [ ] Coverage thresholds gehaald
+- [ ] E2E tests voor kritieke flows
+
+### Error Handling
+- [ ] Try-catch voor async operations
+- [ ] Error boundaries waar nodig
+- [ ] User-friendly error messages
+- [ ] Error logging configured
+
+### Git
+- [ ] Meaningful commit messages
+- [ ] Branch naming convention
+- [ ] PR template ingevuld
+- [ ] Code review completed
+
 ### Documentation
 - [ ] README updated (indien feature)
 - [ ] Code comments voor complexe logic
@@ -265,6 +370,18 @@ Voor pull requests gebruik deze checklist:
 | State management | [React TypeScript Best Practices](./REACT_TYPESCRIPT_BEST_PRACTICES.md) |
 | API documentatie | [Documentation Patterns](./DOCUMENTATION_PATTERNS.md) |
 | Password hashing | [Security Best Practices](./SECURITY_BEST_PRACTICES.md) |
+| Testing setup | [Testing Best Practices](./TESTING_BEST_PRACTICES.md) |
+| Unit tests schrijven | [Testing Best Practices](./TESTING_BEST_PRACTICES.md) |
+| E2E tests opzetten | [Testing Best Practices](./TESTING_BEST_PRACTICES.md) |
+| Error handling implementeren | [Error Handling Patterns](./ERROR_HANDLING_PATTERNS.md) |
+| API errors afhandelen | [Error Handling Patterns](./ERROR_HANDLING_PATTERNS.md) |
+| Error monitoring (Sentry) | [Error Handling Patterns](./ERROR_HANDLING_PATTERNS.md) |
+| Git workflow opzetten | [Git Workflow](./GIT_WORKFLOW.md) |
+| Branch naming | [Git Workflow](./GIT_WORKFLOW.md) |
+| Commit messages | [Git Workflow](./GIT_WORKFLOW.md) |
+| PR templates maken | [Git Workflow](./GIT_WORKFLOW.md) |
+| Code reviews | [Git Workflow](./GIT_WORKFLOW.md) |
+| Release management | [Git Workflow](./GIT_WORKFLOW.md) |
 
 ---
 
