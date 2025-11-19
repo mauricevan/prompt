@@ -44,6 +44,8 @@ Algemene conventies voor React en TypeScript development:
 - Component patterns (functional components, props typing)
 - State management (immutable updates, useMemo, useCallback)
 - Performance optimization (React.memo, code splitting)
+- **Performance-first development** - Code wordt altijd geoptimaliseerd voor maximale efficiëntie
+- **Code reusability** - Evalueer altijd of code hergebruikt kan worden (DRY principe)
 - File organization en naming conventions
 - Import order conventions
 

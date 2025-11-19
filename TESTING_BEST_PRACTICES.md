@@ -779,6 +779,48 @@ tests/
 - Need to separate test infrastructure
 - Different teams own tests vs code
 
+### Test File Cleanup
+
+**Important:** Test files that are created during test execution (such as temporary files, mock data files, or generated test artifacts) must be removed after test completion to maintain a clean codebase and prevent unnecessary files from being committed to version control.
+
+**Best Practices:**
+- ✅ Use `beforeEach`/`afterEach` hooks to clean up temporary files
+- ✅ Use `afterAll` hooks for cleanup after all tests complete
+- ✅ Ensure test cleanup runs even when tests fail (use `try/finally` blocks)
+- ✅ Add temporary test files to `.gitignore` if they might be created
+- ✅ Document cleanup procedures in test setup files
+
+**Example:**
+
+```typescript
+import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { unlink, writeFile } from 'fs/promises';
+import { join } from 'path';
+
+describe('File Processing', () => {
+  const testFilePath = join(__dirname, 'temp-test-file.txt');
+
+  beforeEach(async () => {
+    // Create test file before each test
+    await writeFile(testFilePath, 'test data');
+  });
+
+  afterEach(async () => {
+    // Clean up test file after each test
+    try {
+      await unlink(testFilePath);
+    } catch (error) {
+      // File might not exist, ignore error
+    }
+  });
+
+  it('processes file correctly', async () => {
+    // Test implementation
+    // Test file will be cleaned up automatically
+  });
+});
+```
+
 ---
 
 ## 🎭 Mocking Strategies
@@ -1018,6 +1060,8 @@ npm run test:e2e
 - [ ] E2E tests pass for critical flows
 - [ ] Added tests for new features
 - [ ] Added tests for bug fixes
+- [ ] Temporary test files removed after test execution
+- [ ] No test artifacts committed to version control
 ```
 
 ### For New Features

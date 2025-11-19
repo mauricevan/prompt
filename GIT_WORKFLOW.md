@@ -725,6 +725,9 @@ git push --force origin develop  # NO!
 # ❌ Don't commit sensitive data
 git add .env  # NO! (use .gitignore)
 
+# ❌ Don't commit temporary test files
+git add temp-test-file.txt  # NO! (remove after tests)
+
 # ❌ Don't use generic commit messages
 git commit -m "fix stuff"  # NO!
 
@@ -803,6 +806,8 @@ git bisect good <commit-hash>
 - [ ] Self-review completed
 - [ ] Branch up to date with develop
 - [ ] Meaningful commit messages
+- [ ] Temporary test files removed (if any were created)
+- [ ] No test artifacts in commit history
 ```
 
 ### PR Process

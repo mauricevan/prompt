@@ -25,7 +25,31 @@
 3. **Type-Safe** - TypeScript interfaces voor alle data types
 4. **Responsive** - Mobile-first benadering
 5. **Separation of Concerns** - Duidelijke scheiding van verantwoordelijkheden
+6. **Performance-First** - Code wordt altijd geoptimaliseerd voor maximale efficiëntie en minimale resource-consumptie
 ```
+
+### Performance-First Development
+
+**Belangrijk Principe:** Bij het ontwikkelen van code moet performance-optimalisatie altijd een primaire overweging zijn. Elke implementatie dient ontworpen te worden voor optimale efficiëntie, minimale resource-consumptie en maximale uitvoersnelheid, terwijl alle benodigde functionaliteit behouden blijft.
+
+**Richtlijnen:**
+- ✅ **Optimaliseer standaard** - Overweeg performance-implicaties tijdens de initiële implementatie
+- ✅ **Minimaliseer computationele overhead** - Vermijd onnodige berekeningen, re-renders en geheugentoewijzingen
+- ✅ **Lichte implementaties** - Houd code lean en efficiënt zonder functionaliteit op te offeren
+- ✅ **Meet en valideer** - Gebruik profiling tools om bottlenecks te identificeren en optimalisaties te verifiëren
+- ✅ **Balans complexiteit** - Optimaliseer waar het het meest uitmaakt; vermijd premature optimalisatie die code duidelijkheid vermindert
+
+**Performance Overwegingen:**
+- Zijn dure berekeningen gememoized?
+- Zijn event handlers gewrapped in `useCallback`?
+- Zijn componenten gememoized met `React.memo` waar nodig?
+- Is code splitting geïmplementeerd voor grote componenten?
+- Worden onnodige re-renders voorkomen?
+- Is de bundle size geoptimaliseerd?
+- Zijn API calls gedebounced/getthrottled waar nodig?
+- Wordt virtualisatie gebruikt voor grote lijsten?
+
+**Onthoud:** Performance-optimalisatie is geen optie—het is een integraal onderdeel van het schrijven van kwalitatieve, production-ready code. Elke regel code moet geschreven worden met efficiëntie in gedachten.
 
 ### Directory Structure
 
@@ -367,6 +391,99 @@ import type { User } from '@/features/auth';
 ---
 
 ## 🔄 Component Organization Patterns
+
+### Code Reusability & DRY Principle
+
+**Belangrijk Principe:** Evalueer altijd of code hergebruikt kan worden voordat duplicaat functionaliteit wordt geïmplementeerd. Gedeelde componenten, utilities en patronen moeten worden geëxtraheerd en hergebruikt binnen de applicatie om consistentie te behouden, onderhoudskosten te verlagen en codekwaliteit te verbeteren.
+
+**Voordat je nieuwe code schrijft, vraag jezelf af:**
+- ✅ Bestaat er al een vergelijkbaar component/functie?
+- ✅ Kan dit worden geëxtraheerd naar een herbruikbaar component?
+- ✅ Wordt dit op meerdere plekken gebruikt?
+- ✅ Kan deze logica worden gedeeld via een utility functie of hook?
+
+**Veelvoorkomende herbruikbare elementen:**
+- **Layout Componenten**: Header, Footer, Navigation, Sidebar
+- **UI Componenten**: Buttons, Modals, Forms, Cards, Tables
+- **Utility Functies**: Datum formattering, validatie, data transformatie
+- **Custom Hooks**: Data fetching, form handling, state management
+- **Constants**: Configuratie waarden, API endpoints, theme waarden
+
+**Voorbeeld: Herbruikbaar Footer Component**
+
+```typescript
+// ❌ FOUT - Footer code gedupliceerd op elke pagina
+// pages/HomePage.tsx
+const HomePage = () => {
+  return (
+    <div>
+      <main>Home content</main>
+      <footer>
+        <p>© 2024 Company Name</p>
+        <nav>
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
+        </nav>
+      </footer>
+    </div>
+  );
+};
+
+// ✅ GOED - Herbruikbaar Footer component
+// components/common/Footer.tsx
+type FooterProps = {
+  copyrightYear?: number;
+  links?: Array<{ label: string; href: string }>;
+};
+
+export const Footer: React.FC<FooterProps> = ({ 
+  copyrightYear = new Date().getFullYear(),
+  links = [
+    { label: 'Privacy', href: '/privacy' },
+    { label: 'Terms', href: '/terms' }
+  ]
+}) => {
+  return (
+    <footer>
+      <p>© {copyrightYear} Company Name</p>
+      <nav>
+        {links.map(link => (
+          <a key={link.href} href={link.href}>{link.label}</a>
+        ))}
+      </nav>
+    </footer>
+  );
+};
+
+// Gebruik in pagina's
+import { Footer } from '@/components/common/Footer';
+
+const HomePage = () => {
+  return (
+    <div>
+      <main>Home content</main>
+      <Footer />
+    </div>
+  );
+};
+```
+
+**Voordelen van Code Hergebruik:**
+- ✅ **Consistentie**: Zelfde component/functie gedraagt zich overal hetzelfde
+- ✅ **Onderhoudbaarheid**: Bugs oplossen of features updaten op één plek
+- ✅ **Performance**: Gedeelde componenten kunnen één keer geoptimaliseerd worden
+- ✅ **Testing**: Test herbruikbare componenten één keer, gebruik overal
+- ✅ **Kleinere Bundle Size**: Code wordt één keer opgenomen, niet gedupliceerd
+- ✅ **Snellere Development**: Hergebruik bestaande oplossingen in plaats van opnieuw bouwen
+
+**Wanneer extracten voor hergebruik:**
+- Code verschijnt op 2+ plekken
+- Vergelijkbare logica met kleine variaties
+- Component gebruikt op meerdere pagina's/features
+- Utility functie nodig in verschillende contexten
+- Constants of configuratie gedeeld tussen modules
+
+**Onthoud:** Als je merkt dat je code kopieert en plakt, stop en extraheer het naar een herbruikbaar component, hook of utility functie. Het DRY (Don't Repeat Yourself) principe is fundamenteel voor onderhoudbare codebases.
 
 ### Container/Presenter Pattern
 

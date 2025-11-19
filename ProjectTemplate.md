@@ -253,16 +253,19 @@ const getUser = async (id: any): Promise<any> => {
 ```
 
 ### Performance
+- **Performance-First Development**: Code wordt altijd geoptimaliseerd voor maximale efficiëntie en minimale resource-consumptie tijdens de ontwikkeling
 - **Memoization**: useMemo voor dure berekeningen
 - **Code splitting**: React.lazy voor grote components
 - **Virtualization**: Voor lange lijsten
 - **Debouncing**: Voor search inputs
 - **Image optimization**: Lazy loading, correct formats
+- **Optimal efficiency**: Elke implementatie dient ontworpen te worden voor optimale efficiëntie terwijl alle benodigde functionaliteit behouden blijft
 
 ### Scalability
 - **Feature-based structure**: Makkelijk om features toe te voegen/verwijderen
 - **Clear boundaries**: Elke layer heeft duidelijke verantwoordelijkheid
-- **Reusable components**: DRY principe
+- **Reusable components**: DRY principe - Evalueer altijd of code hergebruikt kan worden (bijv. Footer, Header, Navigation componenten die op meerdere pagina's worden gebruikt)
+- **Code reusability**: Voorkom code duplicatie door herbruikbare componenten, hooks en utility functies te creëren
 - **Consistent patterns**: Hetzelfde patroon overal
 
 ### Maintainability

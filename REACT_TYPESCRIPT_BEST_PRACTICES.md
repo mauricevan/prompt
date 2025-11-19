@@ -154,6 +154,128 @@ export const Component: React.FC<ComponentProps> = ({ user, onUpdate }) => {
 };
 ```
 
+### Code Reusability & DRY Principle
+
+**Core Principle:** Always evaluate if code can be reused before implementing duplicate functionality. Shared components, utilities, and patterns should be extracted and reused across the application to maintain consistency, reduce maintenance overhead, and improve code quality.
+
+**Before Writing New Code, Ask:**
+- ✅ Does a similar component/function already exist?
+- ✅ Can this be extracted into a reusable component?
+- ✅ Will this be used in multiple places?
+- ✅ Can this logic be shared via a utility function or hook?
+
+**Common Reusable Elements:**
+- **Layout Components**: Header, Footer, Navigation, Sidebar
+- **UI Components**: Buttons, Modals, Forms, Cards, Tables
+- **Utility Functions**: Date formatting, validation, data transformation
+- **Custom Hooks**: Data fetching, form handling, state management
+- **Constants**: Configuration values, API endpoints, theme values
+
+**Example: Reusable Footer Component**
+
+```typescript
+// ❌ FOUT - Duplicate footer code in every page
+// pages/HomePage.tsx
+const HomePage = () => {
+  return (
+    <div>
+      <main>Home content</main>
+      <footer>
+        <p>© 2024 Company Name</p>
+        <nav>
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
+        </nav>
+      </footer>
+    </div>
+  );
+};
+
+// pages/AboutPage.tsx
+const AboutPage = () => {
+  return (
+    <div>
+      <main>About content</main>
+      <footer>
+        <p>© 2024 Company Name</p>
+        <nav>
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
+        </nav>
+      </footer>
+    </div>
+  );
+};
+
+// ✅ GOED - Reusable Footer component
+// components/common/Footer.tsx
+type FooterProps = {
+  copyrightYear?: number;
+  links?: Array<{ label: string; href: string }>;
+};
+
+export const Footer: React.FC<FooterProps> = ({ 
+  copyrightYear = new Date().getFullYear(),
+  links = [
+    { label: 'Privacy', href: '/privacy' },
+    { label: 'Terms', href: '/terms' }
+  ]
+}) => {
+  return (
+    <footer>
+      <p>© {copyrightYear} Company Name</p>
+      <nav>
+        {links.map(link => (
+          <a key={link.href} href={link.href}>{link.label}</a>
+        ))}
+      </nav>
+    </footer>
+  );
+};
+
+// Usage in pages
+// pages/HomePage.tsx
+import { Footer } from '@/components/common/Footer';
+
+const HomePage = () => {
+  return (
+    <div>
+      <main>Home content</main>
+      <Footer />
+    </div>
+  );
+};
+
+// pages/AboutPage.tsx
+import { Footer } from '@/components/common/Footer';
+
+const AboutPage = () => {
+  return (
+    <div>
+      <main>About content</main>
+      <Footer />
+    </div>
+  );
+};
+```
+
+**Benefits of Code Reusability:**
+- ✅ **Consistency**: Same component/function behaves the same everywhere
+- ✅ **Maintainability**: Fix bugs or update features in one place
+- ✅ **Performance**: Shared components can be optimized once
+- ✅ **Testing**: Test reusable components once, use everywhere
+- ✅ **Reduced Bundle Size**: Code is included once, not duplicated
+- ✅ **Faster Development**: Reuse existing solutions instead of rebuilding
+
+**When to Extract for Reuse:**
+- Code appears in 2+ places
+- Similar logic with slight variations
+- Component used across multiple pages/features
+- Utility function needed in different contexts
+- Constants or configuration shared across modules
+
+**Remember:** If you find yourself copying and pasting code, stop and extract it into a reusable component, hook, or utility function. The DRY (Don't Repeat Yourself) principle is fundamental to maintainable codebases.
+
 ---
 
 ## 🔄 State Management
@@ -235,6 +357,29 @@ setItems(prev => [...prev, newItem]);
 ---
 
 ## ⚡ Performance Optimization
+
+### Performance-First Development Principle
+
+**Core Principle:** Code should always be written with performance optimization as a primary consideration. Every implementation should be designed to achieve optimal efficiency, minimal resource consumption, and maximum execution speed while maintaining all required functionality.
+
+**Guidelines:**
+- ✅ **Optimize by default** - Consider performance implications during initial implementation, not as an afterthought
+- ✅ **Minimize computational overhead** - Avoid unnecessary calculations, re-renders, and memory allocations
+- ✅ **Lightweight implementations** - Keep code lean and efficient without sacrificing functionality
+- ✅ **Measure and validate** - Use profiling tools to identify bottlenecks and verify optimizations
+- ✅ **Balance complexity** - Optimize where it matters most; avoid premature optimization that reduces code clarity
+
+**Performance Checklist:**
+- [ ] Are expensive calculations memoized?
+- [ ] Are event handlers wrapped in `useCallback`?
+- [ ] Are components memoized with `React.memo` where appropriate?
+- [ ] Is code splitting implemented for large components?
+- [ ] Are unnecessary re-renders prevented?
+- [ ] Is the bundle size optimized?
+- [ ] Are API calls debounced/throttled where needed?
+- [ ] Is virtualization used for large lists?
+
+**Remember:** Performance optimization is not optional—it's an integral part of writing quality, production-ready code. Every line of code should be written with efficiency in mind.
 
 ### React.memo for Component Memoization
 
@@ -515,6 +660,11 @@ Voor je commit:
 - [ ] Size: Hook < 200 regels
 - [ ] Build: `npm run build` succeeds
 - [ ] Performance: useMemo/useCallback waar nodig
+- [ ] Performance: Code geoptimaliseerd voor maximale efficiëntie
+- [ ] Performance: Onnodige berekeningen en re-renders voorkomen
+- [ ] Performance: Bundle size geoptimaliseerd waar mogelijk
+- [ ] Code reusability: Geen code duplicatie - herbruikbare componenten gebruikt (bijv. Footer, Header)
+- [ ] Code reusability: Bestaande componenten/functies gecontroleerd voordat nieuwe code wordt geschreven
 ```
 
 ---
